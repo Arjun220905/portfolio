@@ -2,9 +2,9 @@
 
 A personal portfolio of backend systems, meeting agents and developer guides. Each project has a short case study and a link to its source.
 
-[Visit the portfolio](https://www.arjunmanivannan.com/) · [Browse the five projects](https://www.arjunmanivannan.com/#studio-work)
+[Visit the portfolio](https://arjunmanivannan.com/) · [Browse the five projects](https://arjunmanivannan.com/#studio-work)
 
-[![Portfolio homepage with Arjun’s introduction and navigation](docs/portfolio-home.png)](https://www.arjunmanivannan.com/)
+[![Portfolio homepage with Arjun’s introduction and navigation](docs/portfolio-home.png)](https://arjunmanivannan.com/)
 
 ## Inside the site
 
