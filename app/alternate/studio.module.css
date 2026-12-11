@@ -42,7 +42,7 @@
 .menuButton svg { transition:transform .4s; }
 .menuButton:hover svg { transform:rotate(90deg); }
 .menu { position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:35px 6%; border:0; background:var(--paper); color:var(--ink); z-index:100; }
-.menu[open] { display:flex; flex-direction:column; animation:menuIn .5s cubic-bezier(.22,1,.36,1); }
+.menu[open] { display:flex; flex-direction:column; animation:menuIn .22s ease-out; }
 .menu::backdrop { background:#18223199; }
 .menuTop,.menuBottom { display:flex; justify-content:space-between; align-items:center; font-size:13px; }
 .menu nav { margin:auto 0; }
@@ -296,7 +296,7 @@
 :global([data-theme='dark']) .object:hover .objectStage,
 :global([data-theme='dark']) .object:focus-within .objectStage { background:var(--hover); }
 @keyframes discSpin { to { transform:rotate(360deg); } }
-@keyframes menuIn { from { opacity:0; transform:translateY(-30px); } to { opacity:1; transform:translateY(0); } }
+@keyframes menuIn { from { opacity:0; } to { opacity:1; } }
 @media(min-width:1700px) { .page { max-width:2000px; margin:auto; } }
 @media(max-width:1000px) {
   .heroStage { grid-template-columns:1fr 1.4fr; height:470px; min-height:470px; }
@@ -425,3 +425,32 @@
 :global([data-theme='dark']) .page ::selection { background:#33418c; color:var(--ink); }
 
 .heroOverline,.heroBottom { position:relative; z-index:1; }
+
+/* Entrance and hover transforms use separate layers, keeping layout fixed. */
+.lineMask { display:block; overflow:hidden; padding-bottom:.2em; margin-bottom:-.2em; }
+.lineMask > span { display:block; }
+.rollingLabel { display:inline-block; position:relative; overflow:hidden; vertical-align:bottom; }
+.rollingLabel > span { display:block; transition:transform .35s cubic-bezier(.22,1,.36,1); }
+.rollingLabel > span[aria-hidden] { position:absolute; inset:100% 0 auto; }
+.studyMotion { transition:transform .45s cubic-bezier(.22,1,.36,1); }
+.projectCover { position:absolute; inset:0; z-index:4; pointer-events:none; background:var(--paper); transform:scaleX(0); transform-origin:right center; }
+.projectVisual:focus-within .projectCover { transform:scaleX(0)!important; }
+.objectStage { transition:transform .45s cubic-bezier(.22,1,.36,1),background .35s; }
+:global([data-theme='dark']) .objectStage { transition:transform .45s cubic-bezier(.22,1,.36,1),background .35s; }
+.asciiPacket { opacity:0; fill:var(--blue); font:700 22px ui-monospace,SFMono-Regular,Consolas,monospace; pointer-events:none; }
+.page a:focus-visible .rollingLabel > span { transform:translateY(-100%); }
+.projectVisual:focus-within .waveform i { transform:scaleY(1); }
+@media(hover:hover) and (pointer:fine) {
+  .page a:hover .rollingLabel > span { transform:translateY(-100%); }
+  .projectVisual:hover .studyMotion { transform:scale(1.035); }
+  .object:hover .objectStage { transform:translateY(-7px); }
+}
+@media(max-width:700px), (pointer:coarse) {
+  .projectCover { transform-origin:center bottom; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .page [data-motion-line],.page [data-motion-follow],.page [data-motion-panel],.page [data-motion-item] { transform:none!important; opacity:1!important; }
+  .page .projectCover { transform:scaleX(0)!important; }
+  .page .asciiPacket { display:none; }
+  .page a .rollingLabel > span,.page .objectStage { transform:none!important; }
+}
