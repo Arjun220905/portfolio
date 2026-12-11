@@ -16,9 +16,9 @@ export function TraceStudy() {
   const Icon = active.icon;
   return <div className={s.traceStudy}>
     <div className={s.studyBar}><span><GitBranch size={15}/> Trace / decision trail</span><span>↗</span></div>
-    <div className={s.traceSteps} aria-label="Trace workflow">{traceSteps.map((item, index) =>
+    <fieldset className={s.traceSteps}><legend className={s.srOnly}>Trace workflow</legend>{traceSteps.map((item, index) =>
       <button key={item.label} type="button" aria-pressed={step === index} onClick={() => setStep(index)}><span>0{index + 1}</span>{item.label}</button>
-    )}</div>
+    )}</fieldset>
     <div className={s.tracePaper}>
       <Icon size={30} aria-hidden="true"/>
       <h4>{active.title}</h4><p>{active.text}</p>

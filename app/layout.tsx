@@ -6,7 +6,7 @@ import './cinematic.css';
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm', display: 'swap' });
 
-export const metadata: Metadata = { title: 'Arjun M — AI Agent Automation × Backend Systems', description: 'Arjun M is an AI Agent Automation Intern at MeetStream.ai, working across AI agent workflows and backend systems, with a background in developer relations and go-to-market.' };
+export const metadata: Metadata = { title: 'Arjun M — AI Agent Automation × Backend Systems', description: 'Arjun M is a Computer Science student building AI agent workflows and backend systems, with internship experience at MeetStream.ai and Maayasthra.' };
 
 const themeScript = `try { const saved = localStorage.getItem('arjun-portfolio-theme'); document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }`;
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducer, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { Pause, Play, RotateCcw, Star } from 'lucide-react';
 import { initialPuzzle, isKnightMove, puzzleReducer, squareName, targetSquare } from './knight-puzzle';
@@ -59,15 +59,26 @@ function Knight() {
 
 export function KnightPuzzle() {
   const [{ position, moves }, dispatch] = useReducer(puzzleReducer, initialPuzzle);
+  const board = useRef<HTMLFieldSetElement>(null);
+  const reset = useRef<HTMLButtonElement>(null);
+  const keyboardMove = useRef(false);
   const reduced = useReducedMotion();
   const reached = position === targetSquare;
   const solved = reached && moves === 3;
+  useEffect(() => {
+    if (!keyboardMove.current) return;
+    keyboardMove.current = false;
+    // The chosen square becomes disabled after a move. Keep keyboard focus on
+    // an available action instead of letting the browser drop it to the page.
+    const next = reached ? reset.current : board.current?.querySelector<HTMLButtonElement>('button:not(:disabled)');
+    next?.focus({ preventScroll: true });
+  }, [position, reached]);
   const status = solved ? 'Three moves. Nicely played.' : reached ? `Reached g5 in ${moves}. Can you do it in three?` : `Reach g5 in three knight moves. Moves: ${moves}.`;
   return <div className={s.chessObject}>
-    <fieldset className={s.chessBoard}><legend className={s.srOnly}>Knight puzzle. Move from b1 to g5 in three moves.</legend>
+    <fieldset ref={board} className={s.chessBoard}><legend className={s.srOnly}>Knight puzzle. Move from b1 to g5 in three moves.</legend>
       {Array.from({ length: 64 }, (_, i) => {
         const available = !reached && isKnightMove(position, i);
-        return <button key={i} className={s.chessSquare} data-dark={(Math.floor(i / 8) + i % 8) % 2 === 1} data-target={i === targetSquare} data-available={available} disabled={!available} aria-label={`${squareName(i)}${i === position ? ', white knight' : i === targetSquare ? ', target' : ''}${available ? ', move knight here' : ''}`} onClick={() => dispatch({ type: 'move', to: i })}>
+        return <button key={i} className={s.chessSquare} data-dark={(Math.floor(i / 8) + i % 8) % 2 === 1} data-target={i === targetSquare} data-available={available} disabled={!available} aria-label={`${squareName(i)}${i === position ? ', white knight' : i === targetSquare ? ', target' : ''}${available ? ', move knight here' : ''}`} onClick={event => { keyboardMove.current = event.detail === 0; dispatch({ type: 'move', to: i }); }}>
           {i === targetSquare && <Star className={s.chessTarget} size={16} aria-hidden="true"/>}
           {available && i !== targetSquare && <span className={s.legalMove}/>}
           {i % 8 === 0 && <small className={s.rankLabel}>{8 - Math.floor(i / 8)}</small>}
@@ -77,6 +88,6 @@ export function KnightPuzzle() {
       <motion.div className={s.knight} initial={false} animate={{ x: `${position % 8 * 100}%`, y: `${Math.floor(position / 8) * 100}%` }} transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 190, damping: 24 }}><Knight/></motion.div>
     </fieldset>
     <output className={s.chessStatus}>{status}</output>
-    <button className={s.objectControl} onClick={() => dispatch({ type: 'reset' })}><RotateCcw size={13}/>{solved ? 'One more round?' : 'Reset the board'}</button>
+    <button ref={reset} className={s.objectControl} onClick={() => dispatch({ type: 'reset' })}><RotateCcw size={13}/>{solved ? 'One more round?' : 'Reset the board'}</button>
   </div>;
 }
