@@ -10,7 +10,8 @@ const traceSteps = [
   { label: 'Publish', title: 'Carry the decision forward.', text: 'Approved ADRs and tasks leave with a record of where they went.', icon: GitBranch },
 ];
 
-export function TraceStudy() {
+// Outside the homepage there is no h3 above this title, so a page can render it as plain text.
+export function TraceStudy({ title: Title = 'h4' }: { title?: 'h4' | 'p' }) {
   const [step, setStep] = useState(0);
   const active = traceSteps[step];
   const Icon = active.icon;
@@ -21,7 +22,7 @@ export function TraceStudy() {
     )}</fieldset>
     <div className={s.tracePaper}>
       <Icon size={30} aria-hidden="true"/>
-      <h4>{active.title}</h4><p>{active.text}</p>
+      <Title className={s.traceTitle}>{active.title}</Title><p>{active.text}</p>
       <div className={s.traceLines} aria-hidden="true"><i/><i/><i/></div>
     </div>
     <span className={s.studyNote}>Workflow study · select a step</span>

@@ -163,7 +163,7 @@
 .traceSteps button[aria-pressed='true'] { background:var(--bright); border-color:var(--blue); transform:translateY(-4px); }
 .tracePaper { min-height:230px; background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:24px; }
 .tracePaper > svg { color:var(--blue); }
-.tracePaper h4 { font-size:24px; font-weight:500; line-height:1.15; letter-spacing:-.04em; margin:20px 0 12px; }
+.tracePaper .traceTitle { color:var(--ink); font-size:24px; font-weight:500; line-height:1.15; letter-spacing:-.04em; margin:20px 0 12px; }
 .tracePaper p { font-size:12px; color:var(--muted); line-height:1.7; }
 .traceLines { display:grid; gap:7px; margin-top:23px; }
 .traceLines i { display:block; width:85%; height:2px; background:var(--line); }
@@ -359,7 +359,7 @@
   .labWindow { padding:18px; }
   .traceStudy,.walletStudy { padding:18px; }
   .tracePaper { padding:19px; }
-  .tracePaper h4 { font-size:22px; }
+  .tracePaper .traceTitle { font-size:22px; }
   .chainBlocks { gap:20px; padding-inline:0; }
   .chainBlocks > span { width:48px; height:59px; padding:14px 10px; }
   .chainBlocks > span:not(:last-child)::after { width:21px; }
