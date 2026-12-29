@@ -9,9 +9,11 @@ const existing = previousProjects.map((project, study) => ({
 }));
 
 export const studioProjects = [
-  ...existing.slice(0, 2),
+  { ...existing[0], page: '/work/lingo' },
+  { ...existing[1], page: '/work/universal-agent-adapter' },
   {
     title: 'Trace',
+    page: '/work/trace',
     category: 'Personal build / agent workflows',
     text: 'Turns meeting transcripts into evidence-linked architecture decisions, ADR drafts, and owned action items. A review-before-publish workflow connects approved outputs to Linear, GitHub, Slack, and Notion, with a delivery ledger that guards against duplicate writes.',
     stack: 'TypeScript · React · Cloudflare D1 · Claude',
