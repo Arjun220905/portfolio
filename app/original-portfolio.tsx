@@ -356,7 +356,7 @@ export default function OriginalPortfolio() {
               in
             </a>
             <a
-              href="https://x.com/arjunlarps"
+              href="https://x.com/arjunsh1ps"
               target="_blank"
               rel="noreferrer"
               aria-label="X"
