@@ -7,7 +7,8 @@
 .top h1 span { display:block; font-size:clamp(23px,2.1vw,32px); line-height:1.25; letter-spacing:-.035em; margin-top:18px; }
 .top .intro { font-size:17px; line-height:1.7; color:var(--muted); max-width:56ch; }
 .source { width:fit-content; }
-.facts { display:grid; grid-template-columns:1fr 1fr; gap:5%; margin:0; padding:28px 0; border-block:1px solid var(--line); }
+.facts a { text-decoration:underline; text-underline-offset:4px; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:5%; margin:0; padding:28px 0; border-block:1px solid var(--line); }
 .facts dt { font-size:13px; color:var(--muted); margin-bottom:6px; }
 .facts dd { margin:0; font-size:16px; max-width:52ch; }
 .section { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); gap:5%; padding:72px 0; border-bottom:1px solid var(--line); }

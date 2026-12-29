@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: Props) {
       {
         '@type': 'SoftwareSourceCode', '@id': `${url}#code`, name: item.name, description: item.intro,
         codeRepository: item.source, programmingLanguage: item.languages,
-        ...(item.license && { license: item.license }),
+        ...(item.license && { license: item.license.url }),
         contributor: { '@type': 'Person', '@id': `${home}#person`, name: 'Arjun Manivannan', url: home },
       },
       {
@@ -72,9 +72,9 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className={s.intro}>{item.intro}</p>
           <a className={`${shared.projectLink} ${s.source}`} href={item.source} target="_blank" rel="noreferrer">View the source on GitHub<ArrowUpRight size={20} aria-hidden="true"/></a>
         </div>
-        <div className={shared.projectVisual} data-study={item.study}><div className={shared.studyMotion}><ProjectStudy index={item.study}/></div></div>
+        <div className={shared.projectVisual} data-study={item.study}><div className={shared.studyMotion}><ProjectStudy index={item.study} title="p"/></div></div>
       </header>
-      <dl className={s.facts}><div><dt>My part</dt><dd>{item.role}</dd></div><div><dt>Built with</dt><dd>{item.stack.join(', ')}</dd></div></dl>
+      <dl className={s.facts}><div><dt>My part</dt><dd>{item.role}</dd></div><div><dt>Built with</dt><dd>{item.stack.join(', ')}</dd></div>{item.license && <div><dt>License</dt><dd><a href={item.license.url} target="_blank" rel="noreferrer">{item.license.name}</a></dd></div>}</dl>
       <section className={s.section} aria-labelledby="how"><h2 id="how">How it works</h2><ol className={s.steps}>{item.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol></section>
       {/* Plain img: this file is small, lazy-loaded, and must also work in the Vinext build. */}
       {/* oxlint-disable-next-line next/no-img-element */}

@@ -13,7 +13,7 @@ export type CaseStudy = {
   stack: string[];
   languages: string[];
   source: string;
-  license?: string;
+  license?: { name: string; url: string };
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   steps: { title: string; text: string }[];
   choices: { title: string; text: string }[];
@@ -31,10 +31,10 @@ export const caseStudies: CaseStudy[] = [
     description: 'How Lingo adds live translated captions to Google Meet, Zoom and Microsoft Teams calls, then keeps a searchable transcript. A case study by Arjun Manivannan.',
     intro: 'Lingo lets you follow a Google Meet, Zoom or Microsoft Teams call in another language. Captions appear during the call with the speaker’s name. Afterwards you keep the transcript, the recording and a short overview.',
     role: 'Built at MeetStream. I wrote the first release, and colleagues have contributed since.',
-    stack: ['Node.js', 'SQLite', 'Chrome extension', 'MeetStream API', 'Translation APIs'],
+    stack: ['JavaScript', 'Node.js', 'SQLite', 'Chrome extension', 'MeetStream API', 'translation APIs'],
     languages: ['JavaScript'],
     source: 'https://github.com/meetstream-ai/lingo',
-    license: 'https://opensource.org/license/mit',
+    license: { name: 'MIT', url: 'https://opensource.org/license/mit' },
     steps: [
       { title: 'A bot joins the call', text: 'A visible MeetStream bot joins from the meeting invitation. It receives audio once someone admits it.' },
       { title: 'Speech becomes text', text: 'The chosen speech provider sends each turn to the Node.js server, labelled with who spoke.' },
@@ -71,7 +71,7 @@ export const caseStudies: CaseStudy[] = [
       { title: 'The meeting sends a request', text: 'MeetStream handles the bot, the audio and the chat. The adapter receives what was said.' },
       { title: 'The session host starts a turn', text: 'It allows one active turn per meeting and passes along a limited shared history.' },
       { title: 'The chosen framework answers', text: 'Each framework runs its own reasoning, but reports back with the same set of events.' },
-      { title: 'The answer streams back', text: 'Text goes to shared speech and chat as it arrives, whichever framework produced it.' },
+      { title: 'The answer streams back', text: 'Speech starts as the text arrives, whichever framework produced it. The finished answer goes to the meeting chat.' },
     ],
     choices: [
       { title: 'Old answers can’t interrupt new ones', text: 'Every cancellation raises a generation number. Output from an earlier generation is dropped before it reaches the meeting.' },
@@ -99,7 +99,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ['TypeScript', 'React', 'Cloudflare Workers', 'Cloudflare D1', 'Claude'],
     languages: ['TypeScript'],
     source: 'https://github.com/Arjun220905/engineering-decision-agent',
-    license: 'https://opensource.org/license/mit',
+    license: { name: 'MIT', url: 'https://opensource.org/license/mit' },
     image: {
       src: '/work/trace-workspace.png', width: 1440, height: 1000,
       alt: 'Trace workspace listing five sample meetings, with an API v2 architecture review waiting to be checked.',
@@ -107,14 +107,14 @@ export const caseStudies: CaseStudy[] = [
     },
     steps: [
       { title: 'Import a transcript', text: 'Paste text with speaker names, upload MeetStream JSON, or fetch a transcript by its ID.' },
-      { title: 'Draft decisions and tasks', text: 'Simple rules find explicit agreements and commitments. Claude is optional and can use more of the context.' },
+      { title: 'Draft decisions and tasks', text: 'Simple rules look for phrases that signal a decision or a commitment. Claude is optional and can use more of the context.' },
       { title: 'Review the evidence', text: 'Every timestamp opens the exact turn. Correct the wording, the reasoning, the owner and the due date.' },
       { title: 'Publish what you approved', text: 'Send tasks to Linear or GitHub, a summary to Slack, and ADRs to Notion. You can also export Markdown.' },
     ],
     choices: [
-      { title: 'It works without an AI key', text: 'The built-in rules only pick up clear statements, such as “we decided to”. They don’t guess at agreement.' },
+      { title: 'It works without an AI key', text: 'The built-in rules look for phrases such as “we decided to” and “let’s use”. A person then checks whether it was really agreed.' },
       { title: 'AI output is checked', text: 'Claude’s answer must match the same data format as any import. It can’t approve its own drafts.' },
-      { title: 'Deadlines are never guessed', text: 'A due date stays empty unless someone gave one.' },
+      { title: 'Deadlines need evidence', text: 'The rules leave due dates blank. Claude is told to use only dates stated in the meeting, and you can correct them in review.' },
       { title: 'No duplicate tasks', text: 'Trace records each delivery before sending it. Clicking Publish twice doesn’t create the task twice, and unclear results wait for a person.' },
     ],
     limits: [

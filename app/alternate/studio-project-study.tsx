@@ -6,9 +6,9 @@ import { AdapterFlow } from './adapter-flow';
 import { TraceStudy, WalletStudy } from './studio-new-studies';
 import s from './studio.module.css';
 
-export function ProjectStudy({ index }: { index: number }) {
+export function ProjectStudy({ index, title }: { index: number; title?: 'h4' | 'p' }) {
   const [active, setActive] = useState(0);
-  if (index === 5) return <TraceStudy/>;
+  if (index === 5) return <TraceStudy title={title}/>;
   if (index === 6) return <WalletStudy/>;
   if (index === 0) return <div className={s.captionStudy}><div className={s.studyBar}><span><Radio size={13}/> Meeting → meaning</span><AudioLines size={18}/></div><div className={s.waveform} aria-hidden="true">{Array.from({ length: 35 }, (_, i) => <i key={i} style={{ '--bar': `${18 + ((i * 37) % 67)}%`, '--delay': `${i * .025}s` } as CSSProperties}/>)}</div><div className={s.captionBubble}><small>Speaker 01</small><p>{['Good ideas deserve to be understood.', 'Les bonnes idées méritent d’être comprises.', 'Las buenas ideas merecen ser entendidas.'][active]}</p></div><div className={s.languageButtons}>{['English', 'Français', 'Español'].map((v, i) => <button key={v} aria-pressed={active === i} onClick={() => setActive(i)}>{v}</button>)}</div><span className={s.studyNote}>Illustrative caption · switch the language</span></div>;
   if (index === 1) return <div className={s.adapterStudy}><div className={s.frameworks}>{['OpenAI', 'Google ADK', 'CrewAI', 'LangGraph'].map((v, i) => <button key={v} aria-pressed={active === i} onClick={() => setActive(i)}>{v}</button>)}</div><AdapterFlow active={active}/><div className={s.adapterCore}><GitBranch size={36}/><span>One contract.</span></div><div className={s.adapterOutput}><span/> MIA / shared tools / streaming</div><span className={s.studyNote}>Architecture study · select a runtime</span></div>;
