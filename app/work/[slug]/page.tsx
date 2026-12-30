@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { Footer, Navigation } from '../../alternate/studio-shell';
-import { ProjectStudy } from '../../alternate/studio-project-study';
+import { AdapterStudy } from '../../alternate/adapter-study';
+import { ProjectScreen } from '../../alternate/project-screen';
 import shared from '../../alternate/studio.module.css';
 import { caseStudies } from '../case-studies';
+import { Demo } from '../demos';
 import s from '../work.module.css';
 
 const home = 'https://www.arjunmanivannan.com/';
@@ -72,14 +74,16 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className={s.intro}>{item.intro}</p>
           <a className={`${shared.projectLink} ${s.source}`} href={item.source} target="_blank" rel="noreferrer">View the source on GitHub<ArrowUpRight size={20} aria-hidden="true"/></a>
         </div>
-        <div className={shared.projectVisual} data-study={item.study}><div className={shared.studyMotion}><ProjectStudy index={item.study} title="p"/></div></div>
+        <div className={shared.projectVisual} data-study={item.shot ? undefined : 1} data-screen={Boolean(item.shot)}><div className={shared.studyMotion}>{item.shot ? <ProjectScreen shot={item.shot} priority/> : <AdapterStudy/>}</div></div>
       </header>
       <dl className={s.facts}><div><dt>My part</dt><dd>{item.role}</dd></div><div><dt>Built with</dt><dd>{item.stack.join(', ')}</dd></div>{item.license && <div><dt>License</dt><dd><a href={item.license.url} target="_blank" rel="noreferrer">{item.license.name}</a></dd></div>}</dl>
+      <section className={s.section} aria-labelledby="problem"><h2 id="problem">The problem</h2><p className={s.lead}>{item.problem}</p></section>
+      {item.demo && <Demo kind={item.demo}/>}
       <section className={s.section} aria-labelledby="how"><h2 id="how">How it works</h2><ol className={s.steps}>{item.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol></section>
-      {/* Plain img: this file is small, lazy-loaded, and must also work in the Vinext build. */}
-      {/* oxlint-disable-next-line next/no-img-element */}
-      {item.image && <figure className={s.figure}><img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading="lazy"/><figcaption>{item.image.caption}</figcaption></figure>}
       <section className={s.section} aria-labelledby="choices"><h2 id="choices">Design choices</h2><div className={s.choices}>{item.choices.map(choice => <div key={choice.title}><h3>{choice.title}</h3><p>{choice.text}</p></div>)}</div></section>
+      {item.models && <section className={s.section} aria-labelledby="models"><h2 id="models">Choosing the model</h2><div className={s.results}><p>I compared three models on 1,968 rows they had never seen, 436 of them fraud. The best one caught 418.</p><table><thead><tr><th scope="col">Model</th><th scope="col">Fraud missed</th><th scope="col">False alarms</th></tr></thead><tbody>{item.models.map((model, i) => <tr key={model.name} data-used={i === item.models!.length - 1}><th scope="row">{model.name}</th><td>{model.missed}</td><td>{model.falseAlarms}</td></tr>)}</tbody></table></div></section>}
+      {item.broke && <section className={s.section} aria-labelledby="broke"><h2 id="broke">What went wrong</h2><div className={s.stories}>{item.broke.map(story => <div key={story.title}><h3>{story.title}</h3><p>{story.text}</p></div>)}</div></section>}
+      {item.tested && <section className={s.section} aria-labelledby="tested"><h2 id="tested">How I tested it</h2><ul className={s.limits}>{item.tested.map(test => <li key={test}>{test}</li>)}</ul></section>}
       <section className={s.section} aria-labelledby="limits"><h2 id="limits">Current limits</h2><ul className={s.limits}>{item.limits.map(limit => <li key={limit}>{limit}</li>)}</ul></section>
       <nav className={s.more} aria-label="More projects"><h2>More projects</h2>{caseStudies.filter(other => other.slug !== slug).map(other => <a key={other.slug} href={`/work/${other.slug}`}><span>{other.name}<small>{other.headline}</small></span><ArrowUpRight aria-hidden="true"/></a>)}</nav>
     </main>
